@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Poster Generator</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <!-- Using a generated monogram logic or inline SVG for Lumina -->
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="32" height="32" rx="8" fill="url(#paint0_linear)" />
+                <path d="M12 10V22H22V19.5H14.5V10H12Z" fill="white" />
+                <defs>
+                    <linearGradient id="paint0_linear" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#FF3366" />
+                        <stop offset="1" stop-color="#FF9933" />
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span>Lumina</span>
+        </div>
+        <div class="nav-links">
+            <a href="#create">Create</a>
+            <a href="#gallery">Gallery</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero scroll-animate" id="create">
+        <div class="hero-content fade-in-up">
+            <h1 class="hero-title">Bring Your Words to Life.</h1>
+            <p class="hero-subtitle">Transform text and images into high-quality, professional typographic posters in
+                seconds.</p>
+
+            <div class="creation-hub glass-panel">
+                <div class="input-group">
+                    <label for="main-prompt">What's your poster about?</label>
+                    <textarea id="main-prompt"
+                        placeholder="e.g., 'A journey through the neon-lit streets of Neo-Tokyo.'"></textarea>
+                </div>
+
+                <div class="upload-group">
+                    <label class="upload-btn" for="image-upload">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Attach Reference Photo (Optional)</span>
+                    </label>
+                    <input type="file" id="image-upload" accept="image/png, image/jpeg">
+                    <div id="file-name" class="file-name hidden"></div>
+                </div>
+
+                <button id="start-edit-btn" class="primary-btn glow-effect">
+                    Generate & Edit <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Background decorative elements -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </section>
+
+    <!-- Editor Section (Revealed after clicking generate) -->
+    <section class="editor-section hidden" id="editor">
+        <div class="editor-container">
+
+            <!-- Context Sidebar Toolkit -->
+            <aside class="editor-sidebar glass-panel scroll-animate fade-in-left">
+                <h2>Poster Settings</h2>
+
+                <div class="settings-block">
+                    <h3><i class="fa-solid fa-pen-nib"></i> Content</h3>
+                    <div class="input-row">
+                        <label>Title</label>
+                        <input type="text" id="edit-title" value="NEO TOKYO">
+                    </div>
+                    <div class="input-row">
+                        <label>Subtitle</label>
+                        <input type="text" id="edit-subtitle" value="A Journey Through Light">
+                    </div>
+                    <div class="input-row">
+                        <label>Body Text</label>
+                        <textarea
+                            id="edit-body">The city breathes in neon, a symphony of light and glass reflecting off the rain-slicked pavement. Every shadow tells a story of tomorrow.</textarea>
+                    </div>
+                </div>
+
+                <div class="settings-block">
+                    <h3><i class="fa-solid fa-palette"></i> Theme</h3>
+                    <div class="theme-selector">
+                        <button class="theme-btn active" data-theme="cyberpunk"
+                            style="--btn-color: #f0f;">Cyberpunk</button>
+                        <button class="theme-btn" data-theme="minimalist"
+                            style="--btn-color: #f8f9fa;">Minimalist</button>
+                        <button class="theme-btn" data-theme="bauhaus" style="--btn-color: #e63946;">Bauhaus</button>
+                        <button class="theme-btn" data-theme="elegant" style="--btn-color: #d4af37;">Elegant</button>
+                    </div>
+                </div>
+
+                <div class="settings-block">
+                    <h3><i class="fa-solid fa-layer-group"></i> Layout</h3>
+                    <div class="layout-selector">
+                        <button class="layout-btn active" data-layout="split">Split</button>
+                        <button class="layout-btn" data-layout="overlay">Overlay</button>
+                        <button class="layout-btn" data-layout="framed">Framed</button>
+                    </div>
+                </div>
+
+                <button id="download-btn" class="primary-btn download-btn">
+                    <i class="fa-solid fa-download"></i> Download High-Res
+                </button>
+            </aside>
+
+            <!-- Live Preview Canvas -->
+            <main class="canvas-wrapper scroll-animate fade-in-right">
+                <div id="poster-canvas" class="poster-canvas theme-cyberpunk layout-split">
+                    <!-- Dynamic Image Area -->
+                    <div class="poster-image-layer">
+                        <img id="poster-bg-image" src="" alt="Poster Element" style="display: none;">
+                        <div id="poster-placeholder" class="placeholder-graphic">
+                            <div class="graphic-circle"></div>
+                            <div class="graphic-lines"></div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Text Area -->
+                    <div class="poster-text-layer">
+                        <h1 id="poster-title">NEO TOKYO</h1>
+                        <h2 id="poster-subtitle">A Journey Through Light</h2>
+                        <p id="poster-body">The city breathes in neon, a symphony of light and glass reflecting off the
+                            rain-slicked pavement. Every shadow tells a story of tomorrow.</p>
+                        <div class="poster-footer">LUMINA STUDIO</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section scroll-animate" id="gallery-section">
+        <div class="gallery-container fade-in-up">
+            <div class="gallery-header">
+                <h2>Your Masterpieces</h2>
+                <p>Posters you have generated and downloaded.</p>
+                <button id="clear-gallery-btn" class="icon-btn" title="Clear Gallery">
+                    <i class="fa-solid fa-trash-can"></i> Clear All
+                </button>
+            </div>
+
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Gallery items injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <!-- html2canvas for capturing DOM -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
